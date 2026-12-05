@@ -4,5 +4,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.log
-datasets/
 logs/
+datasets/attack_smoke2/
+datasets/demo/
+datasets/fast_trial/
+datasets/quick_check/
+datasets/speed_ref_120/

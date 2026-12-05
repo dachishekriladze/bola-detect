@@ -1,0 +1,299 @@
+{
+ "frozen": {
+  "B1": {
+   "rule": "B1",
+   "window": 60,
+   "threshold": 40
+  },
+  "B2": {
+   "rule": "B2",
+   "window": 28800,
+   "run": 5,
+   "quiet": "window"
+  },
+  "B3": {
+   "rule": "B3",
+   "window": 3600,
+   "threshold": 3
+  },
+  "B4": {
+   "rule": "B4",
+   "window": 60,
+   "threshold": 10
+  },
+  "B5": {
+   "rule": "B5",
+   "window": 3600,
+   "threshold": 5
+  }
+ },
+ "behavioral": {
+  "B1": {
+   "config": {
+    "rule": "B1",
+    "window": 60,
+    "threshold": 40
+   },
+   "hits": {
+    "sequential": 22,
+    "slow": 0,
+    "uuid": 0,
+    "write": 0
+   },
+   "eligible": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "detected": 22,
+   "total": 81,
+   "false_incidents": 30,
+   "alerts": 55,
+   "incidents": 51,
+   "recall": 0.2716049382716049,
+   "precision": 0.4230769230769231,
+   "f1": 0.33082706766917297,
+   "false_per_day": 2.9790169741944394
+  },
+  "B2": {
+   "config": {
+    "rule": "B2",
+    "window": 28800,
+    "run": 5,
+    "quiet": "window"
+   },
+   "hits": {
+    "sequential": 21,
+    "slow": 15,
+    "uuid": 0,
+    "write": 0
+   },
+   "eligible": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "detected": 36,
+   "total": 81,
+   "false_incidents": 18,
+   "alerts": 73,
+   "incidents": 73,
+   "recall": 0.4444444444444444,
+   "precision": 0.6666666666666666,
+   "f1": 0.5333333333333333,
+   "false_per_day": 1.7874101845166637
+  },
+  "B3": {
+   "config": {
+    "rule": "B3",
+    "window": 3600,
+    "threshold": 3
+   },
+   "hits": {
+    "sequential": 7,
+    "slow": 2,
+    "uuid": 12,
+    "write": 8
+   },
+   "eligible": {
+    "sequential": 19,
+    "slow": 12,
+    "uuid": 19,
+    "write": 19
+   },
+   "detected": 29,
+   "total": 69,
+   "false_incidents": 4,
+   "alerts": 42,
+   "incidents": 37,
+   "recall": 0.42028985507246375,
+   "precision": 0.8787878787878788,
+   "f1": 0.5686274509803921,
+   "false_per_day": 0.44099313061252005
+  },
+  "B4": {
+   "config": {
+    "rule": "B4",
+    "window": 60,
+    "threshold": 10
+   },
+   "hits": {
+    "sequential": 22,
+    "slow": 0,
+    "uuid": 22,
+    "write": 6
+   },
+   "eligible": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "detected": 50,
+   "total": 81,
+   "false_incidents": 140,
+   "alerts": 242,
+   "incidents": 187,
+   "recall": 0.6172839506172839,
+   "precision": 0.2631578947368421,
+   "f1": 0.36900369003690037,
+   "false_per_day": 13.902079212907385
+  },
+  "B5": {
+   "config": {
+    "rule": "B5",
+    "window": 3600,
+    "threshold": 5
+   },
+   "hits": {
+    "sequential": 0,
+    "slow": 0,
+    "uuid": 7,
+    "write": 0
+   },
+   "eligible": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "detected": 7,
+   "total": 81,
+   "false_incidents": 87,
+   "alerts": 94,
+   "incidents": 94,
+   "recall": 0.08641975308641975,
+   "precision": 0.07446808510638298,
+   "f1": 0.08,
+   "false_per_day": 8.639149225163875
+  }
+ },
+ "a1": {
+  "hits": {
+   "sequential": 22,
+   "slow": 15,
+   "uuid": 22,
+   "write": 22
+  },
+  "eligible": {
+   "sequential": 22,
+   "slow": 15,
+   "uuid": 22,
+   "write": 22
+  },
+  "tp": 2091,
+  "fp": 0,
+  "flagged": 2091,
+  "violations": 2091,
+  "non_violations": 47316,
+  "days": 10.070436073333333
+ },
+ "degradation": [
+  {
+   "case": "complete data",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "recall": 1.0,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "false_per_day": 0.0
+  },
+  {
+   "case": "10% of objects missing",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "recall": 0.8897178383548541,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "false_per_day": 0.0
+  },
+  {
+   "case": "30% of objects missing",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "recall": 0.7000478240076519,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "false_per_day": 0.0
+  },
+  {
+   "case": "50% of objects missing",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 21.8,
+    "write": 21.4
+   },
+   "recall": 0.5126733620277379,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "false_per_day": 0.0
+  },
+  {
+   "case": "70% of objects missing",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 21.8,
+    "write": 20
+   },
+   "recall": 0.3046389287422286,
+   "precision": 1.0,
+   "fpr": 0.0,
+   "false_per_day": 0.0
+  },
+  {
+   "case": "5% of owners wrong",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "recall": 0.9818268770923003,
+   "precision": 0.5695656460679769,
+   "fpr": 0.03301631583396737,
+   "false_per_day": 155.12734390288512
+  },
+  {
+   "case": "10% of owners wrong",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "recall": 0.9691056910569106,
+   "precision": 0.39146012942373426,
+   "fpr": 0.0668526502662947,
+   "false_per_day": 314.1075497590617
+  },
+  {
+   "case": "20% of owners wrong",
+   "episodes": {
+    "sequential": 22,
+    "slow": 15,
+    "uuid": 22,
+    "write": 22
+   },
+   "recall": 0.9491152558584409,
+   "precision": 0.23221320183247732,
+   "fpr": 0.13992729732014542,
+   "false_per_day": 657.4491860915515
+  }
+ ]
+}
