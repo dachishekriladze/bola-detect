@@ -140,7 +140,10 @@ def main():
     parser.add_argument("--reset", action="store_true", help="empty the alerts file first")
     args = parser.parse_args()
 
-    ownership = json.loads(Path(args.ownership).read_text(encoding="utf-8"))
+    try:
+        ownership = json.loads(Path(args.ownership).read_text(encoding="utf-8"))
+    except OSError as exc:
+        raise SystemExit(f"Cannot read ownership file {args.ownership}: {exc}")
     policy = Policy.from_ownership(ownership)
     names = {u["id"]: name for name, u in ownership["users"].items()}
     detector = LiveDetector(build_rules(args.config, policy), names)
