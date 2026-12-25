@@ -52,4 +52,4 @@ FastAPI, uvicorn, SQLAlchemy, psycopg, PyJWT, Locust, requests, pytest, Streamli
 
 ## ლიცენზია
 
-MIT. იხილეთ [LICENSE](LICENSE).
+MIT [LICENSE](LICENSE).
