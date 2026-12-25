@@ -30,14 +30,7 @@ cd bola-detect
 Copy-Item .env.example .env
 ```
 
-`.env` ფაილის გასაღებები:
-
-| გასაღები | მნიშვნელობა |
-| --- | --- |
-| `POSTGRES_USER` | ბაზის მომხმარებელი |
-| `POSTGRES_PASSWORD` | ბაზის პაროლი, მხოლოდ ლაბორატორიისთვის |
-| `POSTGRES_DB` | ბაზის სახელი |
-| `JWT_SECRET` | ტოკენების ხელმოწერის გასაღები, მხოლოდ ლაბორატორიისთვის |
+.env-ში ბაზის მონაცემები და JWT_SECRET-ია, ლაბორატორიისთვის შეცვლა საჭირო არ არის.
 
 
 ## 3. აპლიკაციისა და ბაზის გაშვება
@@ -74,27 +67,8 @@ pytest
 
 ყველა 55 ტესტი უნდა იყოს გავლილი. Docker საჭირო არ არის.
 
-## 6. დემო
 
-სკრიპტი ლაბორატორიას არესეტებს, მფლობელობის მონაცემებს აექსპორტებს და ორ ფანჯარას ხსნის: ერთში დეტექტორია, მეორეში დაშბორდი.
-
-```powershell
-.\scripts\start_demo.ps1
-```
-
-დაშბორდი არის http://localhost:8501 მისამართზე. სანამ აპლიკაცია ტრაფიკს არ მიიღებს, ცარიელი იქნება. ტრაფიკი იქმნება მესამე ტერმინალში:
-
-```powershell
-python scripts\demo_attack.py normal --ownership datasets\demo\ownership.json
-python scripts\demo_attack.py sequential --user alice --count 60 --ownership datasets\demo\ownership.json
-python scripts\demo_attack.py uuid --user bob --count 30 --ownership datasets\demo\ownership.json
-```
-
-alert-ები რამოდენიმე წამში გამოჩნდება.
-
-`start_demo.ps1` იძახებს `reset_lab.ps1`-ს, რომელიც შლის ბაზის volume-ს და მოთხოვნების ლოგს.
-
-## 7. ჩაწერილი მონაცემების გამეორება
+## 6. ჩაწერილი მონაცემების გამეორება
 
 რეპოზიტორიაში სამი წინასწარ ჩაწერილი დატასეტია: `dev`, `test` და `test2`. რომელიმეს დაშბორდზე სანახავად:
 
@@ -103,7 +77,7 @@ python -m detector.live --ownership datasets\test\ownership.json --source datase
 streamlit run dashboard\app.py
 ```
 
-## 8. შეფასების გამეორება
+## 7. შეფასების გამეორება
 
 ```powershell
 python -m evaluation.run_detector datasets\dev
@@ -112,7 +86,7 @@ python -m evaluation.run_degradation datasets\test
 
 პირველი ბრძანება dev ნაკრებზე წესების სხვადასხვა პარამეტრს ადარებს. მეორე გვიჩვენებს, როგორ იქცევა A1, როცა მფლობელობის მონაცემები არასრულია ან არასწორია.
 
-`evaluation/final_run.py` გაყინულ (frozen) კონფიგურაციას ტესტ ნაკრებზე ატარებს. იმავე ნაკრებზე მეორედ გაშვებაზე უარს ამბობს, ამიტომ ტესტის შედეგები ერთჯერადი გაშვების შედეგად რჩება. შენახული შედეგები არის `evaluation/results/`-ში.
+`evaluation/final_run.py` გაყინულ კონფიგურაციას ტესტ ნაკრებზე ატარებს. იმავე ნაკრებზე მეორედ არ იშვება, ამიტომ ტესტის შედეგები ერთჯერადი გაშვების შედეგად რჩება. შენახული შედეგები არის `evaluation/results/`-ში.
 
 ## დეტექტორის პარამეტრები
 
@@ -134,15 +108,11 @@ docker compose down       # გაჩერება, მონაცემე�
 docker compose down -v    # გაჩერება და ბაზის volume-ის წაშლა
 ```
 
-## პრობლემების გადაჭრა
+## პრობლემები
 
-| პრობლემა | მიზეზი და გამოსწორება |
-| --- | --- |
-| `error during connect ... docker_engine` | Docker Desktop არ არის გაშვებული. გაუშვით და თავიდან სცადეთ. |
-| აპლიკაციის კონტეინერი განუწყვეტლივ თავიდან იწყება | აპლიკაცია PostgreSQL-ზე ადრე გაეშვა. ერთ წუთში თავისით უნდა აღდგეს. თუ არ აღდგა, გაუშვით `docker compose up -d`. |
-| აპლიკაციის ლოგში წერია `failed to resolve host 'db'` | `db` კონტეინერი არ არსებობს. გაუშვით `docker compose up -d`, რომ თავიდან შეიქმნას. |
-| `failed to read .env: key cannot contain a space` | `.env` ფაილში ზედმეტი ხაზია. ფაილში მხოლოდ `KEY=value` ხაზები უნდა იყოს. |
-| დაშბორდზე წერია "No alerts yet" | ჯერ დეტექტორი გაუშვით, შემდეგ `demo_attack.py`-ით ტრაფიკი შექმენით. |
-| `demo_attack.py: error: the following arguments are required: mode` | სკრიპტის სახელის შემდეგ დაამატეთ `normal`, `sequential` ან `uuid`. |
-| `Cannot read ownership file ...` | `--ownership`-ის შემდეგ მითითებული გზა არასწორია. ფაილი შექმენით ბრძანებით `python scripts\export_ownership.py datasets\demo\ownership.json`. |
-| პორტი 8000, 5432 ან 8501 დაკავებულია | გააჩერეთ პროგრამა, რომელიც მას იყენებს, ან შეცვალეთ პორტი `docker-compose.yml`-ში. |
+- `error during connect ... docker_engine`: Docker Desktop არ არის ჩართული.
+- `failed to resolve host 'db'`: `db` კონტეინერი არ არსებობს, თავიდან გაუშვით `docker compose up -d`.
+- `failed to read .env: key cannot contain a space`: `.env`-ში ზედმეტი ხაზია, წაშალეთ.
+- `Cannot read ownership file`: `--ownership`-ის გზა არასწორია. თუ ფაილი საერთოდ არ გაქვთ:
+
+  `python scripts\export_ownership.py datasets\demo\ownership.json`
