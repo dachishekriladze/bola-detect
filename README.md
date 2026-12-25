@@ -36,7 +36,7 @@ docker compose up -d --build
 
 ## დოკუმენტაცია
 
-- [არქიტექტურა](docs/architecture.ka.md)
+- [არქიტექტურა](docs/architecture.md)
 - [API](docs/api.md)
 - [ინსტალაცია](docs/install.md)
 
