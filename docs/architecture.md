@@ -33,7 +33,7 @@ flowchart LR
     EVAL --> RES["results JSON"]
 ```
 
-## განთავსება (Deployment)
+## Deployment
 
 Docker Compose უშვებს ორ კონტეინერს: ბაზას და აპლიკაციას. ორივე პორტი მიბმულია 127.0.0.1-ზე. ბაზა მონაცემებს ინახავს დასახელებულ volume-ში. აპლიკაცია ლოგს წერს კომპიუტერის `logs` ფოლდერში bind mount-ის საშუალებით.
 
@@ -57,41 +57,11 @@ flowchart TB
     DASH -->|reads alerts| LOGS
 ```
 
-## შეტევის ერთი მოთხოვნა
+## დიზაინი
 
-თავდამსხმელი ვალიდური ტოკენით ითხოვს ინვოისს, რომელიც სხვა მომხმარებელს ეკუთვნის. ამ endpoint-ს მფლობელობის შემოწმება არ აქვს, ამიტომ აპლიკაცია პასუხობს 200-ს. middleware ამ მოთხოვნას ლოგავს.
+დეტექტორი აპლიკაციის ბაზას არ ეხება, კითხულობს მხოლოდ ლოგს და A1-ისთვის მფლობელობის ფაილს. ლეიბლები ცალკე labels.csv-შია და დეტექტორი მათ ვერ ხედავს.
 
-დეტექტორი კითხულობს ახალ ხაზს და გადის წესებზე. A1 ობიექტის მფლობელს, რომელიც მფლობელობის ექსპორტიდან მოდის, ადარებს მოთხოვნის გამგზავნელ მომხმარებელს. Alert-ი და მის საფუძვლად მდებარე მოთხოვნები ემატება `logs/alerts.jsonl`-ს. დაშბორდი ამ ფაილს ორ წამში ერთხელ კითხულობს.
-
-```mermaid
-sequenceDiagram
-    participant A as Attacker (demo_attack.py)
-    participant API as FastAPI app
-    participant DB as PostgreSQL
-    participant L as logs/app.jsonl
-    participant D as Detector
-    participant F as logs/alerts.jsonl
-    participant S as Dashboard
-    A->>API: GET /invoices/17 with token
-    API->>DB: read invoice 17
-    DB-->>API: invoice owned by another user
-    API-->>A: 200, no ownership check
-    API->>L: append request record
-    D->>L: read the new line
-    D->>D: run B1 to B5, compare owner for A1
-    D->>F: append alert with evidence
-    S->>F: poll every 2 seconds
-    S-->>S: show alert and evidence
-```
-
-## დიზაინის გადაწყვეტილებები
-
-- დეტექცია მხოლოდ ლოგებზე მუშაობს. ყველა API უკვე წერს ლოგს, ამიტომ აპლიკაციის შეცვლა საჭირო არ არის.
-- A1 კითხულობს ბაზიდან გაკეთებულ მფლობელობის ფაილს. დეტექტორი თვითონ არასდროს მიმართავს აპლიკაციის ბაზას.
-- ground truth გამოყოფილია დეტექტორის შესასვლელი მონაცემებისგან. `LogEvent`-ს ლეიბლის ველები არ აქვს, ლეიბლები ცალკე `labels.csv`-შია.
-- ლაბორატორია იყენებს სიმულირებულ საათს (`X-Sim-Time` header), ამიტომ რამდენიმე დღის ტრაფიკი წუთებში სრულდება.
-- ყოველი წესი არის პატარა კლასი `process(event)` მეთოდით, რომელიც აბრუნებს გაფრთხილებებს. `detector/factory.py` აგებს წესებს კონფიგურაციის ფაილიდან, engine კი მხოლოდ გადის მათზე.
-- ორივე პორტი მიბმულია localhost-ზე, რადგან აპლიკაცია განზრახ დაუცველია და სხვა კომპიუტერებიდან ხელმისაწვდომი არ უნდა იყოს.
+წესები ცალკე კლასებია process(event) მეთოდით, detector/factory.py მათ კონფიგურაციიდან აწყობს. დრო სიმულირებულია (X-Sim-Time), თორემ რამდენიმე დღის ტრაფიკს რეალურად რამდენიმე დღე დასჭირდებოდა.
 
 ## ტექნოლოგიები
 
